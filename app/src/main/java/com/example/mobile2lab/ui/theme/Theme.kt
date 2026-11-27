@@ -45,6 +45,7 @@ private val LightColorScheme = lightColorScheme(
     surfaceContainerHighest = surfaceContainerHighestLight,
 )
 
+/** Применяет цветовую схему и стили текста дневника к [content]. */
 @Composable
 fun Mobile2LabTheme(
     dynamicColor: Boolean = false,

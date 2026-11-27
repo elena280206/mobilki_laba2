@@ -39,4 +39,19 @@
     <string name="squat_description">A compound lower-body exercise. Record the load and number of repetitions in each set.</string>
     <string name="bench_press_description">A barbell press performed on a bench. Record the total barbell weight and number of repetitions in each set.</string>
     <string name="deadlift_description">Lifting a barbell from the floor to a standing position. Record the total barbell weight and number of repetitions in each set.</string>
+    <string name="curl">Dumbbell curl</string>
+    <string name="curl_muscles">Biceps</string>
+    <string name="curl_description">Standing curls with dumbbells.</string>
+    <string name="row">Dumbbell row</string>
+    <string name="row_muscles">Back</string>
+    <string name="row_description">Row one dumbbell toward the waist.</string>
+    <string name="lunge">Lunges</string>
+    <string name="lunge_muscles">Legs · glutes</string>
+    <string name="lunge_description">Lunges with dumbbells.</string>
+    <string name="press">Shoulder press</string>
+    <string name="press_muscles">Shoulders</string>
+    <string name="press_description">Seated overhead press with dumbbells.</string>
+    <string name="calf">Calf raises</string>
+    <string name="calf_muscles">Calves</string>
+    <string name="calf_description">Standing calf raises with weights.</string>
 </resources>

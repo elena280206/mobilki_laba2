@@ -39,4 +39,19 @@
     <string name="squat_description">Базовое упражнение для нижней части тела. В дневнике можно записать вес отягощения и количество повторений в подходе.</string>
     <string name="bench_press_description">Жим штанги лёжа на скамье. В дневнике можно записать общий вес штанги и количество повторений в подходе.</string>
     <string name="deadlift_description">Подъём штанги с пола до положения стоя. В дневнике можно записать общий вес штанги и количество повторений в подходе.</string>
+    <string name="curl">Сгибание рук</string>
+    <string name="curl_muscles">Бицепсы</string>
+    <string name="curl_description">Сгибание рук с гантелями стоя.</string>
+    <string name="row">Тяга гантели</string>
+    <string name="row_muscles">Спина</string>
+    <string name="row_description">Тяга одной гантели к поясу.</string>
+    <string name="lunge">Выпады</string>
+    <string name="lunge_muscles">Ноги · ягодицы</string>
+    <string name="lunge_description">Выпады с гантелями в руках.</string>
+    <string name="press">Жим гантелей вверх</string>
+    <string name="press_muscles">Плечи</string>
+    <string name="press_description">Жим гантелей вверх сидя.</string>
+    <string name="calf">Подъёмы на носки</string>
+    <string name="calf_muscles">Икры</string>
+    <string name="calf_description">Подъёмы на носки с отягощением стоя.</string>
 </resources>

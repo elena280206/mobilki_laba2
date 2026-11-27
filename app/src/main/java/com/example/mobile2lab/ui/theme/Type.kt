@@ -29,6 +29,7 @@ val displayFontFamily = FontFamily(
 
 val baseline = Typography()
 
+/** Стили заголовков и основного текста дневника. */
 val AppTypography = Typography(
     displayLarge = baseline.displayLarge.copy(fontFamily = displayFontFamily),
     displayMedium = baseline.displayMedium.copy(fontFamily = displayFontFamily),

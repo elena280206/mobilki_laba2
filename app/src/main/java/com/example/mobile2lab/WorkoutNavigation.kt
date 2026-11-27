@@ -5,8 +5,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Scaffold
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.Saver
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.NavHost
@@ -16,41 +15,41 @@ import androidx.navigation.navigation
 import androidx.navigation.toRoute
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
 
+/** Вложенный граф экранов дневника. */
 @Serializable
 data object WorkoutGraph
 
+/** Маршрут к списку упражнений. */
 @Serializable
 data object ExerciseList
 
+/** Маршрут к подробностям упражнения [exerciseId]. */
 @Serializable
 data class ExerciseDetails(val exerciseId: Int)
 
+/** Маршрут к форме, где [exerciseId] задаёт предварительный выбор. */
 @Serializable
 data class AddSet(val exerciseId: Int? = null)
 
+/** Обработчик обращения к недоступной функции. */
 fun interface PlaceholderNotifier {
+    /** Уведомляет пользователя о недоступности функции. */
     fun notifyPlaceholder()
 }
 
+/** Предоставляет вложенным компонентам обработчик [PlaceholderNotifier]. */
 val LocalPlaceholderNotifier = staticCompositionLocalOf<PlaceholderNotifier> {
     error("PlaceholderNotifier is not provided")
 }
 
-private val workoutSetsSaver = Saver<List<WorkoutSet>, String>(
-    save = { Json.encodeToString(it) },
-    restore = { Json.decodeFromString<List<WorkoutSet>>(it) }
-)
 
+/** Связывает экраны дневника с навигацией и общим состоянием подходов. */
 @Composable
 fun WorkoutScreen() {
     val navController = rememberNavController()
-    // Keep the most recent set per exercise above the NavHost, so navigation cannot discard it.
-    var savedSets by rememberSaveable(stateSaver = workoutSetsSaver) {
-        mutableStateOf(emptyList<WorkoutSet>())
-    }
+    val diary: WorkoutViewModel = viewModel()
+    val savedSets = diary.savedSets
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val placeholderMessage = stringResource(R.string.not_implemented)
@@ -72,6 +71,7 @@ fun WorkoutScreen() {
                 modifier = Modifier.padding(padding)
             ) {
                 navigation<WorkoutGraph>(startDestination = ExerciseList) {
+                    // показывает список упражнений
                     composable<ExerciseList> {
                         ExerciseListScreen(
                             savedSets = savedSets,
@@ -79,6 +79,7 @@ fun WorkoutScreen() {
                             onAddSet = { navController.navigate(AddSet()) }
                         )
                     }
+                    // выбранное упражнение и последний подход
                     composable<ExerciseDetails> { entry ->
                         val route = entry.toRoute<ExerciseDetails>()
                         ExerciseDetailsScreen(
@@ -88,15 +89,20 @@ fun WorkoutScreen() {
                             onAddSet = { navController.navigate(AddSet(route.exerciseId)) }
                         )
                     }
+                    // форма записи подхода
                     composable<AddSet> { entry ->
-                        val route = entry.toRoute<AddSet>()
+                        val editor: SetEditorViewModel = viewModel(entry)
                         SetEditorScreen(
-                            initialExerciseId = route.exerciseId ?: exercises.first().id,
+                            state = editor.uiState,
+                            onExerciseChange = editor::selectExercise,
+                            onWeightChange = editor::changeWeight,
+                            onRepetitionsChange = editor::changeRepetitions,
+                            onCompletedChange = editor::changeCompleted,
                             onBack = { navController.popBackStack() },
-                            onSave = { set ->
-                                savedSets = savedSets.filterNot { it.exerciseId == set.exerciseId } + set
-                                // The saved result always opens the matching exercise, even if
-                                // the user changed the exercise inside the form.
+                            // сохраняет подход и открывает подробности
+                            onSave = save@{
+                                val set = editor.makeSet() ?: return@save
+                                diary.saveSet(set)
                                 navController.navigate(ExerciseDetails(set.exerciseId)) {
                                     popUpTo<ExerciseList>()
                                     launchSingleTop = true

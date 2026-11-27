@@ -9,6 +9,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 
+/**
+ * Предлагает выбрать упражнение кнопками или через выпадающий список.
+ *
+ * @param exercises Строковые ресурсы названий упражнений.
+ * @param selected Индекс выбранного упражнения.
+ * @param onSelect Получает индекс выбранного пункта.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ExercisePicker(exercises: List<Int>, selected: Int, onSelect: (Int) -> Unit) {

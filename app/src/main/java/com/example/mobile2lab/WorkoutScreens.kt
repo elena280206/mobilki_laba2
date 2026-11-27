@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
+/** Показывает [title] и кнопку возврата, если задан [onBack]. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun WorkoutTopBar(title: String, onBack: (() -> Unit)? = null) {
@@ -34,6 +35,7 @@ internal fun WorkoutTopBar(title: String, onBack: (() -> Unit)? = null) {
     )
 }
 
+/** Показывает упражнения с поиском по названию и группам мышц. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ExerciseListScreen(savedSets: List<WorkoutSet>, onExerciseClick: (Int) -> Unit, onAddSet: () -> Unit) {
@@ -81,7 +83,7 @@ fun ExerciseListScreen(savedSets: List<WorkoutSet>, onExerciseClick: (Int) -> Un
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item(key = "heading") {
-                    Text(stringResource(R.string.exercises_title), style = MaterialTheme.typography.headlineSmall)
+                    Text("${stringResource(R.string.exercises_title)} (${matchingExercises.size})", style = MaterialTheme.typography.headlineSmall)
                 }
                 if (matchingExercises.isEmpty()) {
                     item(key = "empty_search") {
@@ -103,6 +105,7 @@ fun ExerciseListScreen(savedSets: List<WorkoutSet>, onExerciseClick: (Int) -> Un
     }
 }
 
+/** Показывает упражнение и краткие сведения о последнем подходе. */
 @Composable
 private fun ExerciseCard(exercise: Exercise, savedSet: WorkoutSet?, onClick: () -> Unit) {
     Card(onClick = onClick, modifier = Modifier.fillMaxWidth().testTag("exercise_${exercise.id}")) {
@@ -118,6 +121,7 @@ private fun ExerciseCard(exercise: Exercise, savedSet: WorkoutSet?, onClick: () 
     }
 }
 
+/** Показывает описание [exercise] и последний подход, если он записан. */
 @Composable
 fun ExerciseDetailsScreen(exercise: Exercise, savedSet: WorkoutSet?, onBack: () -> Unit, onAddSet: () -> Unit) {
     Scaffold(
@@ -153,6 +157,7 @@ fun ExerciseDetailsScreen(exercise: Exercise, savedSet: WorkoutSet?, onBack: () 
     }
 }
 
+/** Показывает вес, повторения и статус подхода [set]. */
 @Composable
 private fun SavedSetCard(set: WorkoutSet) {
     Card(modifier = Modifier.fillMaxWidth().testTag("saved_set")) {
@@ -171,6 +176,7 @@ private fun SavedSetCard(set: WorkoutSet) {
     }
 }
 
+/** Вызывает [onClick] при нажатии на плавающую кнопку добавления подхода. */
 @Composable
 private fun AddSetFab(onClick: () -> Unit) {
     ExtendedFloatingActionButton(
@@ -181,6 +187,7 @@ private fun AddSetFab(onClick: () -> Unit) {
     )
 }
 
+/** Вызывает уведомление о недоступности полной истории тренировок. */
 @Composable
 private fun WorkoutHistoryButton() {
     val notifier = LocalPlaceholderNotifier.current

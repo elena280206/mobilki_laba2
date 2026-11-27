@@ -2,6 +2,7 @@ package com.example.mobile2lab.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+// Палитра светлой темы приложения.
 val primaryLight = Color(0xFF5A631F)
 val onPrimaryLight = Color(0xFFFFFFFF)
 val primaryContainerLight = Color(0xFFDEEA96)
