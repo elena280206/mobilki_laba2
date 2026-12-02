@@ -37,6 +37,10 @@ android {
 }
 
 dependencies {
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.okhttp)
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.serialization.kotlinx.json)
     implementation(platform(libs.androidx.compose.bom))
     implementation("androidx.compose.ui:ui-text-google-fonts")
     implementation("androidx.appcompat:appcompat:1.7.1")

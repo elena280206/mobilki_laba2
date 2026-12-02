@@ -24,7 +24,7 @@ data object WorkoutGraph
 @Serializable
 data object ExerciseList
 
-/** Маршрут к подробностям упражнения [exerciseId]. */
+/** Маршрут к подробностям упражнения. */
 @Serializable
 data class ExerciseDetails(val exerciseId: Int)
 

@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 /** Показывает [title] и кнопку возврата, если задан [onBack]. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -39,6 +40,7 @@ internal fun WorkoutTopBar(title: String, onBack: (() -> Unit)? = null) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ExerciseListScreen(savedSets: List<WorkoutSet>, onExerciseClick: (Int) -> Unit, onAddSet: () -> Unit) {
+    val mockoon: MockoonViewModel = viewModel()
     var query by rememberSaveable { mutableStateOf("") }
     val focusManager = LocalFocusManager.current
     val matchingExercises = exercises.filter {
@@ -82,6 +84,9 @@ fun ExerciseListScreen(savedSets: List<WorkoutSet>, onExerciseClick: (Int) -> Un
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 96.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                item(key = "mockoon") {
+                    MockoonCard(state = mockoon.uiState, onRetry = mockoon::load)
+                }
                 item(key = "heading") {
                     Text("${stringResource(R.string.exercises_title)} (${matchingExercises.size})", style = MaterialTheme.typography.headlineSmall)
                 }
