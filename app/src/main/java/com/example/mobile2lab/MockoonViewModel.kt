@@ -67,11 +67,6 @@ class MockoonViewModel : ViewModel() {
                 throw e // Отмена при закрытии экрана не является сетевой ошибкой.
             } catch (e: ResponseException) {
                 MockoonUiState.Error("Mockoon вернул HTTP ${e.response.status.value}.")
-            } catch (e: Exception) {
-                MockoonUiState.Error(
-                    "Не удалось загрузить данные. Проверьте запуск Mockoon, адрес сервера " +
-                        "и формат JSON: ожидается поле message."
-                )
             }
         }
     }
