@@ -17,7 +17,8 @@
     <string name="completed">Выполнен</string>
     <string name="planned">Запланирован</string>
     <string name="saved_message">Подход сохранён</string>
-    <string name="storage_notice">Хранится последний подход для каждого упражнения. Данные сохраняются при переходах и повороте экрана; долговременная история пока недоступна.</string>
+    <string name="storage_notice">Все подходы сохраняются в Room и отправляются в Mockoon. Удалить подход можно в истории тренировок.</string>
+    <string name="save_error">Не удалось сохранить подход. Попробуйте ещё раз.</string>
     <string name="workout_history">История тренировок</string>
     <string name="not_implemented">Функция пока не реализована</string>
     <string name="exercises_title">Упражнения</string>

@@ -39,7 +39,7 @@ internal fun WorkoutTopBar(title: String, onBack: (() -> Unit)? = null) {
 /** Показывает упражнения с поиском по названию и группам мышц. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ExerciseListScreen(savedSets: List<WorkoutSet>, onExerciseClick: (Int) -> Unit, onAddSet: () -> Unit) {
+fun ExerciseListScreen(savedSets: List<WorkoutSet>, onExerciseClick: (Int) -> Unit, onAddSet: () -> Unit, onHistory: () -> Unit = {}) {
     val mockoon: MockoonViewModel = viewModel()
     var query by rememberSaveable { mutableStateOf("") }
     val focusManager = LocalFocusManager.current
@@ -88,6 +88,7 @@ fun ExerciseListScreen(savedSets: List<WorkoutSet>, onExerciseClick: (Int) -> Un
                     MockoonCard(state = mockoon.uiState, onRetry = mockoon::load)
                 }
                 item(key = "heading") {
+                    OutlinedButton(onClick = onHistory) { Text(stringResource(R.string.workout_history)) }
                     Text("${stringResource(R.string.exercises_title)} (${matchingExercises.size})", style = MaterialTheme.typography.headlineSmall)
                 }
                 if (matchingExercises.isEmpty()) {
@@ -128,7 +129,7 @@ private fun ExerciseCard(exercise: Exercise, savedSet: WorkoutSet?, onClick: () 
 
 /** Показывает описание [exercise] и последний подход, если он записан. */
 @Composable
-fun ExerciseDetailsScreen(exercise: Exercise, savedSet: WorkoutSet?, onBack: () -> Unit, onAddSet: () -> Unit) {
+fun ExerciseDetailsScreen(exercise: Exercise, savedSet: WorkoutSet?, onBack: () -> Unit, onAddSet: () -> Unit, onHistory: () -> Unit = {}) {
     Scaffold(
         topBar = { WorkoutTopBar(stringResource(exercise.name), onBack) },
         floatingActionButton = { AddSetFab(onAddSet) },
@@ -157,7 +158,7 @@ fun ExerciseDetailsScreen(exercise: Exercise, savedSet: WorkoutSet?, onBack: () 
                 }
             }
             item { Text(stringResource(R.string.storage_notice), style = MaterialTheme.typography.bodySmall) }
-            item { WorkoutHistoryButton() }
+            item { OutlinedButton(onClick = onHistory) { Text(stringResource(R.string.workout_history)) } }
         }
     }
 }
@@ -190,13 +191,4 @@ private fun AddSetFab(onClick: () -> Unit) {
         text = { Text(stringResource(R.string.add_set)) },
         modifier = Modifier.testTag("add_set")
     )
-}
-
-/** Вызывает уведомление о недоступности полной истории тренировок. */
-@Composable
-private fun WorkoutHistoryButton() {
-    val notifier = LocalPlaceholderNotifier.current
-    OutlinedButton(onClick = { notifier.notifyPlaceholder() }, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.workout_history))
-    }
 }

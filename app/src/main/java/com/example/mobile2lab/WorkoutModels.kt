@@ -1,6 +1,8 @@
 package com.example.mobile2lab
 
 import androidx.annotation.StringRes
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import kotlinx.serialization.Serializable
 
 /**
@@ -31,16 +33,24 @@ val exercises = listOf(
 )
 
 /**
- * Записанный подход для упражнения
+ * Отдельный подход из истории, хранящийся в Room и передаваемый в Mockoon.
  *
+ * @property exerciseId Идентификатор упражнения из каталога.
+ * @property id Уникальный идентификатор подхода в Room и Mockoon.
+ * @property createdAt Время добавления подхода в миллисекундах.
+ * @property deleted Ожидает ли запись удаления из Mockoon.
  * @property weight Вес в килограммах в формате ввода пользователя.
  * @property repetitions Введённое число повторений.
  * @property completed Выполнен ли подход.
  */
 @Serializable
+@Entity(tableName = "workout_sets")
 data class WorkoutSet(
     val exerciseId: Int,
     val weight: String,
     val repetitions: String,
-    val completed: Boolean
+    val completed: Boolean,
+    @PrimaryKey val id: String = java.util.UUID.randomUUID().toString(),
+    val createdAt: Long = System.currentTimeMillis(),
+    val deleted: Boolean = false
 )

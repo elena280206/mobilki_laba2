@@ -17,7 +17,8 @@
     <string name="completed">Completed</string>
     <string name="planned">Planned</string>
     <string name="saved_message">Set saved</string>
-    <string name="storage_notice">The latest set for each exercise is kept across navigation and rotation. Long-term history is not available yet.</string>
+    <string name="storage_notice">All sets are saved in Room and sent to Mockoon. You can delete individual sets in workout history.</string>
+    <string name="save_error">Could not save the set. Please try again.</string>
     <string name="workout_history">Workout history</string>
     <string name="not_implemented">This feature is not implemented yet</string>
     <string name="exercises_title">Exercises</string>

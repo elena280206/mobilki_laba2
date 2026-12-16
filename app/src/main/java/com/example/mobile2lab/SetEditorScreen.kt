@@ -24,7 +24,8 @@ fun SetEditorScreen(
     onRepetitionsChange: (String) -> Unit,
     onCompletedChange: (Boolean) -> Unit,
     onBack: () -> Unit,
-    onSave: () -> Unit
+    onSave: () -> Unit,
+    isSaving: Boolean = false
 ) {
     val focusManager = LocalFocusManager.current
 
@@ -80,7 +81,7 @@ fun SetEditorScreen(
                     focusManager.clearFocus()
                     onSave()
                 },
-                enabled = state.canSave,
+                enabled = state.canSave && !isSaving,
                 modifier = Modifier.fillMaxWidth().testTag("save_set")
             ) { Text(stringResource(R.string.save_set)) }
 
